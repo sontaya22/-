@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Travel Hub | A Collection of Travel Websites</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    :root {
+      --bg-color: #0b0f19;
+      --card-bg: rgba(255, 255, 255, 0.05);
+      --border-color: rgba(255, 255, 255, 0.15);
+      --accent-color: #00f2fe;
+      --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+      --text-color: #ffffff;
+      --text-sub: #a0aec0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-bottom: 50px;
+      overflow-x: hidden;
+    }
+
+    /* --- Interactive AI Navigator --- */
+    header {
+      position: sticky;
+      top: 20px;
+      z-index: 1000;
+      margin-top: 20px;
+      width: 90%;
+      max-width: 1000px;
+    }
+
+    .navbar {
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-color);
+      border-radius: 50px;
+      padding: 12px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo {
+      font-size: 1.4rem;
+      font-weight: 700;
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 15px;
+      position: relative;
+    }
+
+    .nav-links a {
+      color: var(--text-color);
+      text-decoration: none;
+      font-size: 0.95rem;
+      padding: 8px 16px;
+      border-radius: 20px;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links a:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--accent-color);
+      transform: translateY(-2px);
+    }
+
+    /* Animated Glow Pulse on Nav */
+    .navbar::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(0,242,254,0.1) 0%, transparent 70%);
+      pointer-events: none;
+      animation: rotateGlow 12s linear infinite;
+    }
+
+    @keyframes rotateGlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* --- Main Content --- */
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin-top: 50px;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      font-weight: 800;
+    }
+
+    .hero-title span {
+      background: var(--accent-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--text-sub);
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+    }
+
+    /* --- Grid Cards --- */
+    .website-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      padding: 25px;
+      text-align: left;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      backdrop-filter: blur(5px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      border-color: #00f2fe;
+      box-shadow: 0 15px 30px rgba(0, 242, 254, 0.2);
+    }
+
+    .card-icon {
+      font-size: 2rem;
+      color: var(--accent-color);
+      margin-bottom: 15px;
+    }
+
+    .card-title {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      color: #fff;
+    }
+
+    .card-desc {
+      color: var(--text-sub);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .card-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: var(--accent-gradient);
+      color: #000;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 12px;
+      transition: opacity 0.3s ease;
+      width: fit-content;
+    }
+
+    .card-btn:hover {
+      opacity: 0.9;
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 15px;
+        border-radius: 25px;
+      }
+      .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Glass Navigator -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fa-solid fa-compass"></i> Travel Directory
+      </div>
+      <ul class="nav-links">
+        <li><a href="#site1"><i class="fa-solid fa-landmark"></i> TAT</a></li>
+        <li><a href="#site2"><i class="fa-solid fa-umbrella-beach"></i> Chillpainai</a></li>
+        <li><a href="#site3"><i class="fa-solid fa-map-location-dot"></i> Paiduaykan</a></li>
+        <li><a href="#site4"><i class="fa-solid fa-hotel"></i> Tripgether</a></li>
+        <li><a href="#site5"><i class="fa-solid fa-ticket"></i> KKday</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Content Section -->
+  <div class="container">
+    <h1 class="hero-title">รวม <span>5 เว็บไซต์ท่องเที่ยว</span> สุดฮิต</h1>
+    <p class="hero-subtitle">คัดสรรแหล่งข้อมูลท่องเที่ยว คาเฟ่ ที่พัก และกิจกรรมที่ดีที่สุดสำหรับวางแผนทริป</p>
+
+    <div class="website-grid">
+      <!-- Site 1 -->
+      <div class="card" id="site1">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-flag"></i></div>
+          <h3 class="card-title">การท่องเที่ยวแห่งประเทศไทย (TAT)</h3>
+          <p class="card-desc">เว็บไซต์ทางการของการท่องเที่ยวแห่งประเทศไทย รวบรวมข้อมูลสถานที่ท่องเที่ยว เทศกาล และกิจกรรมวัฒนธรรมทั่วไทย</p>
+        </div>
+        <a href="https://www.tourismthailand.org" target="_blank" class="card-btn">เข้าสู่เว็บไซต์ <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+
+      <!-- Site 2 -->
+      <div class="card" id="site2">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-mug-hot"></i></div>
+          <h3 class="card-title">ชิลไปไหน (Chillpainai)</h3>
+          <p class="card-desc">แนะนำที่กิน ที่พัก คาเฟ่เปิดใหม่ และแผนการเดินทางฉบับอัปเดต เหมาะสำหรับสายชิลและสายถ่ายรูป</p>
+        </div>
+        <a href="https://www.chillpainai.com" target="_blank" class="card-btn">เข้าสู่เว็บไซต์ <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+
+      <!-- Site 3 -->
+      <div class="card" id="site3">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-mountain-sun"></i></div>
+          <h3 class="card-title">ไปด้วยกัน (Paiduaykan)</h3>
+          <p class="card-desc">รีวิวที่ท่องเที่ยวธรรมชาติ จุดเช็คอินยอดนิยม และตัวอย่างทริปเดินทางพร้อมข้อมูลรายละเอียดครบถ้วน</p>
+        </div>
+        <a href="https://paiduaykan.com" target="_blank" class="card-btn">เข้าสู่เว็บไซต์ <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+
+      <!-- Site 4 -->
+      <div class="card" id="site4">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-bed"></i></div>
+          <h3 class="card-title">Tripgether</h3>
+          <p class="card-desc">แนะนำที่พักบรรยากาศดี ที่กิน ที่เที่ยวสไตล์มินิมอลและพูลวิลล่า สำหรับทริปพักผ่อนวันหยุด</p>
+        </div>
+        <a href="https://www.tripgether.com" target="_blank" class="card-btn">เข้าสู่เว็บไซต์ <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+
+      <!-- Site 5 -->
+      <div class="card" id="site5">
+        <div>
+          <div class="card-icon"><i class="fa-solid fa-route"></i></div>
+          <h3 class="card-title">KKday Thailand</h3>
+          <p class="card-desc">แพลตฟอร์มจองบัตรเข้าชมสถานที่ท่องเที่ยว ทัวร์วันเดย์ทริป และกิจกรรมท่องเที่ยวทั้งในและต่างประเทศ</p>
+        </div>
+        <a href="https://www.kkday.com/th" target="_blank" class="card-btn">เข้าสู่เว็บไซต์ <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
